@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HelpHub AI - Notifications</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: linear-gradient(135deg, #dde8e2 0%, #f0ece4 40%, #f5e8d8 100%);
+      min-height: 100vh;
+      color: #1a1a1a;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 48px;
+      background: rgba(240,236,228,0.85);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(200,195,185,0.3);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      color: #1a1a1a;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 38px;
+      height: 38px;
+      background: #17956f;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      list-style: none;
+    }
+
+    .nav-links li a {
+      text-decoration: none;
+      color: #1a1a1a;
+      font-size: 14px;
+      padding: 7px 18px;
+      border-radius: 20px;
+      transition: background 0.2s;
+    }
+
+    .nav-links li a:hover { background: rgba(23,149,111,0.1); }
+    .nav-links li a.active {
+      background: #d9f2ea;
+      color: #124f3d;
+      font-weight: 600;
+    }
+
+    .page {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 40px 48px;
+    }
+
+    .hero-banner {
+      background: #1a3d32;
+      border-radius: 20px;
+      padding: 48px 52px;
+      margin-bottom: 32px;
+    }
+
+    .banner-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 18px;
+    }
+
+    .banner-heading {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 56px;
+      font-weight: 700;
+      color: white;
+      line-height: 1.08;
+      margin-bottom: 16px;
+      max-width: 920px;
+    }
+
+    .banner-desc {
+      font-size: 14.5px;
+      color: rgba(255,255,255,0.6);
+      max-width: 760px;
+      line-height: 1.7;
+    }
+
+    .notification-panel {
+      background: rgba(255,255,255,0.92);
+      border-radius: 24px;
+      padding: 40px 40px 32px;
+      box-shadow: 0 24px 60px rgba(20,20,20,0.05);
+    }
+
+    .panel-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: #1a4f39;
+      margin-bottom: 14px;
+    }
+
+    .panel-heading {
+      font-family: 'Instrument Serif', serif;
+      font-size: 44px;
+      font-weight: 400;
+      color: #1a1a1a;
+      margin-bottom: 28px;
+      line-height: 1.1;
+    }
+
+    .notif-list {
+      display: grid;
+      gap: 18px;
+    }
+
+    .notif-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      background: white;
+      border: 1px solid #ece7df;
+      border-radius: 20px;
+      padding: 24px 28px;
+      min-height: 92px;
+    }
+
+    .notif-copy {
+      max-width: 860px;
+    }
+
+    .notif-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #1a1a1a;
+      line-height: 1.45;
+      margin-bottom: 8px;
+    }
+
+    .notif-meta {
+      font-size: 13.5px;
+      color: #777;
+    }
+
+    .notif-status {
+      border: 1px solid #e5e2db;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      min-width: 96px;
+      text-align: center;
+      background: white;
+      color: #333;
+    }
+
+    .notif-status.unread {
+      background: #fef2f2;
+      border-color: #fccaca;
+      color: #b91c1c;
+    }
+
+    .notif-status.read {
+      background: #f4f1ea;
+      border-color: #d8d3c9;
+      color: #555;
+    }
+
+    .scroll-dot {
+      width: 50px;
+      height: 4px;
+      background: #ccc;
+      border-radius: 99px;
+      margin: 32px auto 0;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon">H</div>
+      HelpHub AI
+    </a>
+    <ul class="nav-links">
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="explore.html">Explore</a></li>
+      <li><a href="notifications.html" class="active">Notifications</a></li>
+    </ul>
+  </nav>
+
+  <div class="page">
+
+    <div class="hero-banner">
+      <div class="banner-label">Notifications</div>
+      <div class="banner-heading">Stay updated on requests, helpers, and trust signals.</div>
+      <div class="banner-desc">Track new matches, solved items, AI insights, and reputation changes in one place.</div>
+    </div>
+
+    <div class="notification-panel">
+      <div class="panel-label">Live updates</div>
+      <div class="panel-heading">Notification feed</div>
+
+      <div class="notif-list">
+        <div class="notif-card">
+          <div class="notif-copy">
+            <div class="notif-title">"Need help making my portfolio responsive before demo day" was marked as solved</div>
+            <div class="notif-meta">Status • Just now</div>
+          </div>
+          <div class="notif-status unread">Unread</div>
+        </div>
+
+        <div class="notif-card">
+          <div class="notif-copy">
+            <div class="notif-title">New helper matched to your responsive portfolio request</div>
+            <div class="notif-meta">Match • 12 min ago</div>
+          </div>
+          <div class="notif-status unread">Unread</div>
+        </div>
+
+        <div class="notif-card">
+          <div class="notif-copy">
+            <div class="notif-title">Your trust score increased after a solved request</div>
+            <div class="notif-meta">Reputation • 1 hr ago</div>
+          </div>
+          <div class="notif-status unread">Unread</div>
+        </div>
+
+        <div class="notif-card">
+          <div class="notif-copy">
+            <div class="notif-title">AI Center detected rising demand for interview prep</div>
+            <div class="notif-meta">Insight • Today</div>
+          </div>
+          <div class="notif-status read">Read</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-dot"></div>
+  </div>
+
+</body>
+</html>

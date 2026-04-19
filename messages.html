@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Messages - HelpHub AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --cream: #f0ebe0;
+    --dark-green: #1a3d2e;
+    --teal: #2dd4a0;
+    --white: #ffffff;
+    --text: #1a1a1a;
+    --muted: #6b7280;
+    --tag-bg: #e8e4da;
+    --border: #ddd8ce;
+  }
+  body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--text); min-height: 100vh; }
+ 
+  /* NAVBAR */
+  nav {
+    background: var(--cream);
+    padding: 14px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+  .logo-box { width: 36px; height: 36px; background: #17956f; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 800; font-size: 16px; }
+  .nav-brand { font-weight: 600; font-size: 16px; }
+  .nav-links { display: flex; gap: 4px; }
+  .nav-links a { text-decoration: none; color: var(--text); font-size: 14px; padding: 7px 16px; border-radius: 20px; transition: background 0.2s; font-weight: 500; }
+  .nav-links a:hover { background: rgba(23,149,111,0.1); }
+  .nav-links a.active { background: #d9f2ea; color: #124f3d; font-weight: 600; }
+ 
+  /* HERO */
+  .hero-banner {
+    background: var(--dark-green); color: white;
+    padding: 52px 48px; border-radius: 18px;
+    margin: 24px 48px 0;
+  }
+  .hero-label { font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; opacity: 0.6; margin-bottom: 14px; font-weight: 600; }
+  .hero-title { font-size: 44px; font-weight: 900; line-height: 1.05; margin-bottom: 14px; letter-spacing: -1px; }
+  .hero-sub { font-size: 15px; opacity: 0.7; line-height: 1.6; }
+ 
+  /* CONTAINER */
+  .container { padding: 28px 48px 60px; }
+  .two-col { display: grid; grid-template-columns: 1fr 420px; gap: 20px; align-items: start; }
+ 
+  /* CARDS */
+  .card { background: var(--white); border-radius: 16px; padding: 28px 32px; border: 1px solid var(--border); }
+  .section-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 10px; }
+  .card-title { font-size: 28px; font-weight: 900; margin-bottom: 24px; letter-spacing: -0.5px; }
+ 
+  /* MESSAGE ITEMS */
+  .msg-item {
+    padding: 18px 20px;
+    border-radius: 12px;
+    background: var(--tag-bg);
+    margin-bottom: 14px;
+    border: 1px solid var(--border);
+  }
+  .msg-item:last-child { margin-bottom: 0; }
+  .msg-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .msg-from { font-weight: 700; font-size: 14px; color: var(--text); }
+  .msg-time {
+    background: var(--teal);
+    color: var(--dark-green);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+    min-width: 64px;
+    text-align: center;
+  }
+  .msg-text { font-size: 13px; color: var(--muted); line-height: 1.55; }
+ 
+  /* SEND FORM */
+  .send-label { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 8px; margin-top: 20px; display: block; }
+  .send-label:first-of-type { margin-top: 0; }
+  .input-field {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    background: white;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: none;
+  }
+  .input-field:focus { border-color: var(--teal); }
+  select.input-field { cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b7280' d='M6 8L1 3h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
+  textarea.input-field { min-height: 140px; resize: vertical; line-height: 1.5; }
+ 
+  .btn-send {
+    width: 100%;
+    padding: 16px;
+    border-radius: 12px;
+    border: none;
+    background: var(--teal);
+    color: var(--dark-green);
+    font-size: 16px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 16px;
+    transition: opacity 0.2s;
+    letter-spacing: 0.2px;
+  }
+  .btn-send:hover { opacity: 0.85; }
+ 
+  /* TOAST */
+  .toast {
+    position: fixed; bottom: 28px; right: 28px;
+    background: var(--dark-green); color: white;
+    padding: 14px 22px; border-radius: 12px;
+    font-size: 14px; font-weight: 500; z-index: 999;
+    display: none;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+  }
+  @keyframes slideUp { from { transform: translateY(16px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  .toast.show { display: block; animation: slideUp 0.25s ease; }
+</style>
+</head>
+<body>
+ 
+<div class="toast" id="toast">Message sent.</div>
+ 
+<!-- NAVBAR -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="logo-box">H</div>
+    <span class="nav-brand">HelpHub AI</span>
+  </a>
+  <div class="nav-links">
+    <a href="dashboard.html">Dashboard</a>
+    <a href="explore.html">Explore</a>
+    <a href="messages.html" class="active">Messages</a>
+  </div>
+</nav>
+ 
+<!-- HERO -->
+<div class="hero-banner">
+  <div class="hero-label">INTERACTION / MESSAGING</div>
+  <div class="hero-title">Keep support moving through direct<br>communication.</div>
+  <div class="hero-sub">Basic messaging gives helpers and requesters a clear follow-up path once a match happens.</div>
+</div>
+ 
+<!-- CONTENT -->
+<div class="container">
+  <div class="two-col">
+ 
+    <!-- LEFT: CONVERSATION STREAM -->
+    <div class="card">
+      <div class="section-label">CONVERSATION STREAM</div>
+      <div class="card-title">Recent messages</div>
+ 
+      <div id="messages-list">
+        <div class="msg-item">
+          <div class="msg-header">
+            <span class="msg-from">Ayesha Khan → Sara Noor</span>
+            <span class="msg-time">09:45 AM</span>
+          </div>
+          <div class="msg-text">I checked your portfolio request. Share the breakpoint screenshots and I can suggest fixes.</div>
+        </div>
+ 
+        <div class="msg-item">
+          <div class="msg-header">
+            <span class="msg-from">Hassan Ali → Ayesha Khan</span>
+            <span class="msg-time">11:10 AM</span>
+          </div>
+          <div class="msg-text">Your event poster concept is solid. I would tighten the CTA and reduce the background texture.</div>
+        </div>
+      </div>
+    </div>
+ 
+    <!-- RIGHT: SEND MESSAGE -->
+    <div class="card">
+      <div class="section-label">SEND MESSAGE</div>
+      <div class="card-title">Start a<br>conversation</div>
+ 
+      <label class="send-label">To</label>
+      <select class="input-field" id="msg-to">
+        <option>Ayesha Khan</option>
+        <option>Hassan Ali</option>
+        <option>Sara Noor</option>
+      </select>
+ 
+      <label class="send-label">Message</label>
+      <textarea
+        class="input-field"
+        id="msg-text"
+        placeholder="Share support details, ask for files, or suggest next steps."
+      ></textarea>
+ 
+      <button class="btn-send" onclick="sendMessage()">Send</button>
+    </div>
+ 
+  </div>
+</div>
+ 
+<script>
+  function sendMessage() {
+    const to = document.getElementById('msg-to').value;
+    const text = document.getElementById('msg-text').value.trim();
+ 
+    if (!text) return;
+ 
+    // Get current time
+    const now = new Date();
+    const hours = now.getHours().toString().padStart(2, '0');
+    const mins = now.getMinutes().toString().padStart(2, '0');
+    const timeStr = hours + ':' + mins;
+ 
+    // Create new message item
+    const newMsg = document.createElement('div');
+    newMsg.className = 'msg-item';
+    newMsg.style.animation = 'slideUp 0.3s ease';
+    newMsg.innerHTML = `
+      <div class="msg-header">
+        <span class="msg-from">Ayesha Khan → ${to}</span>
+        <span class="msg-time">${timeStr}</span>
+      </div>
+      <div class="msg-text">${text}</div>
+    `;
+ 
+    // Prepend to messages list
+    const list = document.getElementById('messages-list');
+    list.insertBefore(newMsg, list.firstChild);
+ 
+    // Clear textarea
+    document.getElementById('msg-text').value = '';
+ 
+    // Show toast
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3000);
+  }
+</script>
+ 
+</body>
+</html>

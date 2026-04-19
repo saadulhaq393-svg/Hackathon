@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Request - HelpHub AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --cream: #f0ebe0;
+    --dark-green: #1a3d2e;
+    --teal: #2dd4a0;
+    --white: #ffffff;
+    --text: #1a1a1a;
+    --muted: #6b7280;
+    --tag-bg: #e8e4da;
+    --border: #ddd8ce;
+  }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+  }
+ 
+  /* NAVBAR */
+  nav {
+    background: var(--cream);
+    padding: 14px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--text);
+  }
+  .logo-box {
+    width: 36px;
+    height: 36px;
+    background: #17956f;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 800;
+    font-size: 16px;
+  }
+  .nav-brand { font-weight: 600; font-size: 16px; }
+  .nav-links { display: flex; gap: 4px; align-items: center; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 14px;
+    padding: 7px 16px;
+    border-radius: 20px;
+    transition: background 0.2s;
+    font-weight: 500;
+  }
+  .nav-links a:hover { background: rgba(23,149,111,0.1); }
+  .nav-links a.active {
+    background: #d9f2ea;
+    color: #124f3d;
+    font-weight: 600;
+  }
+ 
+  /* HERO */
+  .hero-banner {
+    background: var(--dark-green);
+    color: white;
+    padding: 52px 48px;
+    border-radius: 18px;
+    margin: 24px 48px 0;
+  }
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-bottom: 14px;
+    font-weight: 600;
+  }
+  .hero-title {
+    font-size: 44px;
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 14px;
+    letter-spacing: -1px;
+  }
+  .hero-sub {
+    font-size: 15px;
+    opacity: 0.7;
+    line-height: 1.6;
+  }
+ 
+  /* CONTAINER */
+  .container {
+    padding: 28px 48px 60px;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 20px;
+    align-items: start;
+  }
+ 
+  /* FORM CARD */
+  .form-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 32px;
+    border: 1px solid var(--border);
+  }
+  .form-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 8px;
+    margin-top: 20px;
+  }
+  .form-label:first-child { margin-top: 0; }
+  .input-field {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    background: white;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .input-field:focus { border-color: var(--teal); }
+  .input-field::placeholder { color: #aaa; }
+  textarea.input-field {
+    min-height: 160px;
+    resize: vertical;
+    line-height: 1.5;
+  }
+  .two-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 20px;
+  }
+  select.input-field { cursor: pointer; }
+ 
+  /* BUTTONS */
+  .btn-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+    align-items: center;
+  }
+  .btn-outline {
+    padding: 12px 24px;
+    border-radius: 20px;
+    border: 1.5px solid #aaa;
+    background: transparent;
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--text);
+    transition: background 0.2s;
+  }
+  .btn-outline:hover { background: var(--tag-bg); }
+  .btn-publish {
+    padding: 12px 28px;
+    border-radius: 20px;
+    border: none;
+    background: var(--teal);
+    color: var(--dark-green);
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .btn-publish:hover { opacity: 0.85; }
+ 
+  /* AI ASSISTANT CARD */
+  .ai-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 32px;
+    border: 1px solid var(--border);
+    position: sticky;
+    top: 80px;
+  }
+  .ai-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--teal);
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .ai-title {
+    font-size: 30px;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    letter-spacing: -0.5px;
+  }
+  .ai-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+    gap: 12px;
+  }
+  .ai-row:last-of-type { border-bottom: none; }
+  .ai-row-label {
+    font-size: 14px;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .ai-row-val {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    text-align: right;
+  }
+  .ai-rewrite-section {
+    margin-top: 16px;
+    padding: 16px;
+    background: var(--tag-bg);
+    border-radius: 10px;
+  }
+  .ai-rewrite-label {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .ai-rewrite-text {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 60px;
+    transition: all 0.3s;
+  }
+ 
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    background: var(--dark-green);
+    color: white;
+    padding: 14px 22px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    z-index: 999;
+    display: none;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+    animation: slideUp 0.3s ease;
+  }
+  @keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+</style>
+</head>
+<body>
+ 
+<div class="toast" id="toast">Request published successfully!</div>
+ 
+<!-- NAVBAR -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="logo-box">H</div>
+    <span class="nav-brand">HelpHub AI</span>
+  </a>
+  <div class="nav-links">
+    <a href="dashboard.html">Dashboard</a>
+    <a href="explore.html">Explore</a>
+    <a href="create-request.html" class="active">Create Request</a>
+  </div>
+</nav>
+ 
+<!-- HERO -->
+<div class="hero-banner">
+  <div class="hero-label">CREATE REQUEST</div>
+  <div class="hero-title">Turn a rough problem into a clear help<br>request.</div>
+  <div class="hero-sub">Use built-in AI suggestions for category, urgency, tags, and a stronger description rewrite.</div>
+</div>
+ 
+<!-- CONTENT -->
+<div class="container">
+  <div class="two-col">
+ 
+    <!-- FORM -->
+    <div class="form-card">
+      <label class="form-label">Title</label>
+      <input
+        class="input-field"
+        type="text"
+        id="req-title"
+        placeholder="Need review on my JavaScript quiz app before submission"
+        oninput="updateAI()"
+      >
+ 
+      <label class="form-label">Description</label>
+      <textarea
+        class="input-field"
+        id="req-desc"
+        placeholder="Explain the challenge, your current progress, deadline, and what kind of help would be useful."
+        oninput="updateAI()"
+      ></textarea>
+ 
+      <div class="two-inputs">
+        <div>
+          <label class="form-label" style="margin-top:0;">Tags</label>
+          <input class="input-field" type="text" id="req-tags" placeholder="JavaScript, Debugging, Review">
+        </div>
+        <div>
+          <label class="form-label" style="margin-top:0;">Category</label>
+          <select class="input-field" id="req-category">
+            <option value="Web Development">Web Development</option>
+            <option value="Design">Design</option>
+            <option value="Career">Career</option>
+            <option value="Academics">Academics</option>
+            <option value="Content">Content</option>
+            <option value="Community">Community</option>
+          </select>
+        </div>
+      </div>
+ 
+      <label class="form-label">Urgency</label>
+      <select class="input-field" id="req-urgency">
+        <option value="High">High</option>
+        <option value="Critical">Critical</option>
+        <option value="Medium">Medium</option>
+        <option value="Low">Low</option>
+      </select>
+ 
+      <div class="btn-row">
+        <button class="btn-outline" onclick="applyAI()">Apply AI suggestions</button>
+        <button class="btn-publish" onclick="publishRequest()">Publish request</button>
+      </div>
+    </div>
+ 
+    <!-- AI ASSISTANT -->
+    <div class="ai-card">
+      <div class="ai-label">AI ASSISTANT</div>
+      <div class="ai-title">Smart request<br>guidance</div>
+ 
+      <div class="ai-row">
+        <span class="ai-row-label">Suggested category</span>
+        <span class="ai-row-val" id="ai-cat">Community</span>
+      </div>
+      <div class="ai-row">
+        <span class="ai-row-label">Detected urgency</span>
+        <span class="ai-row-val" id="ai-urg">Low</span>
+      </div>
+      <div class="ai-row">
+        <span class="ai-row-label">Suggested tags</span>
+        <span class="ai-row-val" id="ai-tags">General</span>
+      </div>
+ 
+      <div class="ai-rewrite-section">
+        <div class="ai-rewrite-label">Rewrite suggestion</div>
+        <div class="ai-rewrite-text" id="ai-rewrite">
+          Start typing your request to get AI-powered suggestions...
+        </div>
+      </div>
+    </div>
+ 
+  </div>
+</div>
+ 
+<script>
+  function updateAI() {
+    const title = document.getElementById('req-title').value;
+    const desc = document.getElementById('req-desc').value;
+    const combined = (title + ' ' + desc).toLowerCase();
+ 
+    let cat = 'Community';
+    let urg = 'Low';
+    let tags = 'General';
+    let rewrite = 'Start typing your request to get AI-powered suggestions...';
+ 
+    // Category detection
+    if (combined.includes('javascript') || combined.includes('html') || combined.includes('css') ||
+        combined.includes('react') || combined.includes('web') || combined.includes('portfolio') ||
+        combined.includes('code') || combined.includes('frontend') || combined.includes('quiz') ||
+        combined.includes('app') || combined.includes('responsive')) {
+      cat = 'Web Development';
+      tags = 'JavaScript, Debugging, Review';
+    } else if (combined.includes('figma') || combined.includes('design') || combined.includes('poster') ||
+               combined.includes('ui') || combined.includes('ux') || combined.includes('visual') ||
+               combined.includes('graphic')) {
+      cat = 'Design';
+      tags = 'Figma, UI/UX, Design Review';
+    } else if (combined.includes('interview') || combined.includes('career') || combined.includes('job') ||
+               combined.includes('intern') || combined.includes('resume') || combined.includes('cv')) {
+      cat = 'Career';
+      tags = 'Interview Prep, Career, Frontend';
+    } else if (combined.includes('math') || combined.includes('physics') || combined.includes('chemistry') ||
+               combined.includes('study') || combined.includes('exam') || combined.includes('learn')) {
+      cat = 'Academics';
+      tags = 'Study, Academics, Tutoring';
+    } else if (combined.includes('write') || combined.includes('blog') || combined.includes('content') ||
+               combined.includes('article') || combined.includes('copy')) {
+      cat = 'Content';
+      tags = 'Writing, Content, Review';
+    }
+ 
+    // Urgency detection
+    if (combined.includes('urgent') || combined.includes('asap') || combined.includes('tonight') ||
+        combined.includes('right now') || combined.includes('immediately') || combined.includes('critical')) {
+      urg = 'Critical';
+    } else if (combined.includes('tomorrow') || combined.includes('deadline') || combined.includes('demo day') ||
+               combined.includes('submission') || combined.includes('tonight') || combined.includes('hours')) {
+      urg = 'High';
+    } else if (combined.includes('week') || combined.includes('soon') || combined.includes('few days')) {
+      urg = 'Medium';
+    }
+ 
+    // Rewrite suggestion
+    if (desc.trim().length > 0) {
+      rewrite = `I need focused support with "${desc.trim()}". A helper who can provide practical next steps, examples, and a quick review would be ideal.`;
+    } else if (title.trim().length > 0) {
+      rewrite = `I need focused support with "${title.trim()}". Add a description so the right helper can understand your challenge.`;
+    }
+ 
+    // Update UI
+    document.getElementById('ai-cat').textContent = cat;
+    document.getElementById('ai-urg').textContent = urg;
+    document.getElementById('ai-tags').textContent = tags;
+    document.getElementById('ai-rewrite').textContent = rewrite;
+  }
+ 
+  function applyAI() {
+    const cat = document.getElementById('ai-cat').textContent;
+    const urg = document.getElementById('ai-urg').textContent;
+    const tags = document.getElementById('ai-tags').textContent;
+ 
+    document.getElementById('req-category').value = cat;
+    document.getElementById('req-urgency').value = urg;
+    document.getElementById('req-tags').value = tags;
+  }
+ 
+  function publishRequest() {
+    const title = document.getElementById('req-title').value.trim();
+    if (!title) {
+      alert('Please enter a title for your request.');
+      return;
+    }
+    const toast = document.getElementById('toast');
+    toast.style.display = 'block';
+    setTimeout(() => {
+      toast.style.display = 'none';
+      window.location.href = 'request-detail.html';
+    }, 2000);
+  }
+</script>
+ 
+</body>
+</html>

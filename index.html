@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HelpHub AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    :root {
+      --bg: #f0ece4;
+      --teal: #1f7b68;
+      --teal-btn: #17956f;
+      --teal-soft: #d9f2ea;
+      --dark-card: #1a3d32;
+      --text-dark: #1a1a1a;
+      --text-muted: #555;
+      --white: #ffffff;
+      --card-bg: #f7f4ef;
+      --border: #ddd8cf;
+      --tag-bg: #ebe7e0;
+      --gold: #e8b84b;
+      --pink-high: #f87171;
+      --green-solved: #6ee7b7;
+    }
+ 
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #dde8e2 0%, #f0ece4 40%, #f5e8d8 100%);
+      min-height: 100vh;
+      color: var(--text-dark);
+    }
+ 
+    /* NAV */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 48px;
+      background: rgba(240,236,228,0.85);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(200,195,185,0.3);
+    }
+ 
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--text-dark);
+    }
+ 
+    .logo-icon {
+      width: 38px;
+      height: 38px;
+      background: var(--teal-btn);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 16px;
+    }
+ 
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+    }
+ 
+    .nav-links li a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-size: 14px;
+      padding: 7px 16px;
+      border-radius: 20px;
+      transition: background 0.2s;
+    }
+ 
+    .nav-links li a:hover { background: rgba(23,149,111,0.1); }
+    .nav-links li a.active {
+      background: var(--teal-soft);
+      color: #124f3d;
+      font-weight: 600;
+    }
+ 
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+ 
+    .btn-outline-pill {
+      border: 1.5px solid var(--teal-btn);
+      background: rgba(255,255,255,0.95);
+      border-radius: 99px;
+      padding: 8px 20px;
+      font-size: 13.5px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      color: var(--teal-btn);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.05);
+    }
+ 
+    .btn-teal {
+      background: linear-gradient(135deg, #11a87c, #0e6f5d);
+      color: white;
+      border: none;
+      border-radius: 99px;
+      padding: 10px 22px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      box-shadow: 0 18px 40px rgba(15,115,93,0.18);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-teal:hover { transform: translateY(-1px); box-shadow: 0 22px 45px rgba(20,115,95,0.22); }
+ 
+    /* HERO SECTION */
+    .hero-section {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 28px;
+      padding: 40px 48px 0;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+ 
+    .hero-left {
+      background: rgba(255,255,255,0.95);
+      border: 1px solid rgba(17,148,113,0.12);
+      border-radius: 28px;
+      padding: 52px 52px 0;
+      position: relative;
+    }
+ 
+    .label-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #0d735f;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+ 
+    .hero-heading {
+      font-family: 'Inter', sans-serif;
+      font-size: 58px;
+      line-height: 1.08;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 28px;
+    }
+ 
+    .hero-desc {
+      font-size: 15px;
+      color: #4a4a4a;
+      line-height: 1.75;
+      max-width: 440px;
+      margin-bottom: 32px;
+    }
+ 
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+ 
+    .btn-teal-solid {
+      background: linear-gradient(135deg, #11a87c, #0e6f5d);
+      color: white;
+      border: none;
+      border-radius: 99px;
+      padding: 13px 26px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      box-shadow: 0 14px 34px rgba(15,115,93,0.16);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+ 
+    .btn-pill-outline {
+      background: rgba(255,255,255,0.95);
+      border: 1px solid rgba(17,148,113,0.18);
+      border-radius: 99px;
+      padding: 13px 24px;
+      font-size: 14px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      color: var(--text-dark);
+      box-shadow: 0 16px 32px rgba(0,0,0,0.04);
+    }
+ 
+    /* STATS */
+    .stats-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0;
+    }
+ 
+    .stat-card {
+      background: rgba(255,255,255,0.92);
+      border-radius: 24px;
+      padding: 28px 24px;
+      margin: 4px;
+      border: 1px solid rgba(17,148,113,0.08);
+      box-shadow: 0 18px 35px rgba(17,117,94,0.06);
+    }
+ 
+    .stat-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+ 
+    .stat-number {
+      font-family: 'Instrument Serif', serif;
+      font-size: 52px;
+      font-weight: 400;
+      color: var(--text-dark);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+ 
+    .stat-desc {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.55;
+    }
+ 
+    /* DARK CARD RIGHT */
+    .hero-right {
+      background: var(--dark-card);
+      border-radius: 24px;
+      padding: 40px 36px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+ 
+    .gold-orb {
+      position: absolute;
+      top: 24px;
+      right: 28px;
+      width: 70px;
+      height: 70px;
+      background: radial-gradient(circle at 40% 40%, #f5c842, #d4910a);
+      border-radius: 50%;
+    }
+ 
+    .live-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 6px;
+    }
+ 
+    .dark-heading {
+      font-family: 'Instrument Serif', serif;
+      font-size: 46px;
+      line-height: 1.05;
+      font-weight: 400;
+      color: white;
+      margin-bottom: 16px;
+    }
+ 
+    .dark-desc {
+      font-size: 13.5px;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.65;
+      margin-bottom: 10px;
+    }
+ 
+    .feature-card-light {
+      background: rgba(240,236,230,0.13);
+      border-radius: 16px;
+      padding: 22px 22px;
+    }
+ 
+    .feature-card-lighter {
+      background: rgba(240,236,230,0.95);
+      border-radius: 22px;
+      padding: 24px 26px;
+      border: 1px solid rgba(255,255,255,0.65);
+    }
+ 
+    .feature-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+ 
+    .feature-title-white {
+      font-size: 15px;
+      font-weight: 600;
+      color: white;
+      margin-bottom: 8px;
+    }
+ 
+    .feature-desc {
+      font-size: 13px;
+      color: #555;
+      line-height: 1.6;
+    }
+ 
+    .feature-desc-muted {
+      font-size: 13px;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.6;
+    }
+ 
+    .trust-number {
+      font-family: 'Instrument Serif', serif;
+      font-size: 36px;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+ 
+    /* CORE FLOW SECTION */
+    .section {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 72px 48px 0;
+    }
+ 
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+ 
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 36px;
+    }
+ 
+    .section-heading {
+      font-family: 'Instrument Serif', serif;
+      font-size: 52px;
+      font-weight: 400;
+      color: var(--text-dark);
+      line-height: 1.08;
+      max-width: 700px;
+    }
+ 
+    .btn-pill-sm {
+      background: white;
+      border: none;
+      border-radius: 99px;
+      padding: 12px 22px;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      color: var(--text-dark);
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-bottom: 8px;
+    }
+ 
+    .three-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+    }
+ 
+    .info-card {
+      background: white;
+      border-radius: 20px;
+      padding: 32px 28px;
+    }
+ 
+    .info-card-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 14px;
+    }
+ 
+    .info-card-desc {
+      font-size: 13.5px;
+      color: #666;
+      line-height: 1.65;
+    }
+ 
+    /* FEATURED REQUESTS */
+    .featured-section {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 72px 48px 0;
+    }
+ 
+    .request-card {
+      background: rgba(255,255,255,0.92);
+      border-radius: 24px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      border: 1px solid rgba(17,148,113,0.08);
+      box-shadow: 0 20px 45px rgba(17,117,94,0.06);
+    }
+ 
+    .tags-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+ 
+    .tag {
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 5px 13px;
+      font-size: 12px;
+      color: var(--text-dark);
+      font-weight: 500;
+    }
+ 
+    .tag-high {
+      background: #fecaca;
+      border: 1px solid #fca5a5;
+      color: #b91c1c;
+      border-radius: 99px;
+      padding: 5px 13px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+ 
+    .tag-solved {
+      background: #d1fae5;
+      border: 1px solid #6ee7b7;
+      color: #065f46;
+      border-radius: 99px;
+      padding: 5px 13px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+ 
+    .tag-medium {
+      background: #fef3c7;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      border-radius: 99px;
+      padding: 5px 13px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+ 
+    .tag-low {
+      background: #e0f2fe;
+      border: 1px solid #bae6fd;
+      color: #0369a1;
+      border-radius: 99px;
+      padding: 5px 13px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+ 
+    .req-title {
+      font-size: 16.5px;
+      font-weight: 600;
+      color: var(--text-dark);
+      line-height: 1.35;
+    }
+ 
+    .req-desc {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.6;
+    }
+ 
+    .req-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4px;
+    }
+ 
+    .req-author {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 2px;
+    }
+ 
+    .req-meta {
+      font-size: 12.5px;
+      color: #888;
+    }
+ 
+    .btn-open {
+      background: transparent;
+      border: none;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-dark);
+      font-family: 'Inter', sans-serif;
+      text-align: right;
+    }
+ 
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 48px;
+      font-size: 13px;
+      color: #888;
+    }
+ 
+    .divider-line {
+      width: 60px;
+      height: 4px;
+      background: #ccc;
+      border-radius: 99px;
+      margin: 20px auto 0;
+    }
+  </style>
+</head>
+<body>
+ 
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">
+      <div class="logo-icon">H</div>
+      HelpHub AI
+    </div>
+    <ul class="nav-links">
+      <li><a href="#" class="active">Home</a></li>
+      <li><a href="explore.html">Explore</a></li>
+      <li><a href="leaderboard.html">Leaderboard</a></li>
+      <li><a href="ai-center.html">AI Center</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="btn-outline-pill">Live community signals</button>
+      <button class="btn-teal" onclick="window.location.href='login.html'">Join the platform</button>    </div>
+  </nav>
+ 
+  <!-- HERO -->
+  <div class="hero-section">
+    <!-- LEFT -->
+    <div class="hero-left">
+      <div class="label-tag">SMIT Grand Coding Night 2026</div>
+      <h1 class="hero-heading">Find help faster.<br>Become help that<br>matters.</h1>
+      <p class="hero-desc">HelpHub AI is a community-powered support network for students, mentors, creators, and builders. Ask for help, offer help, track impact, and let AI surface smarter matches across the platform.</p>
+      <div class="hero-btns">
+        <button class="btn-teal-solid">Open product demo</button>
+        <button class="btn-pill-outline">Post a request</button>
+      </div>
+ 
+      <!-- STATS -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-label">Members</div>
+          <div class="stat-number">384+</div>
+          <div class="stat-desc">Students, mentors, and helpers in the loop.</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Requests</div>
+          <div class="stat-number">54+</div>
+          <div class="stat-desc">Support posts shared across fast learning journeys.</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Solved</div>
+          <div class="stat-number">23+</div>
+          <div class="stat-desc">Problems resolved through fast community action.</div>
+          <div class="divider-line" style="margin:12px 0 0;width:40px;"></div>
+        </div>
+      </div>
+    </div>
+ 
+    <!-- RIGHT DARK CARD -->
+    <div class="hero-right">
+      <div class="gold-orb"></div>
+      <div class="live-tag">Live Product Feel</div>
+      <h2 class="dark-heading">More than a form.<br>More like an<br>ecosystem.</h2>
+      <p class="dark-desc">A polished multi-page experience inspired by product platforms, with AI summaries, trust scores, contribution signals, notifications, and leaderboard momentum built directly in HTML, CSS, JavaScript, and LocalStorage.</p>
+ 
+      <div class="feature-card-lighter">
+        <div class="feature-title">AI request intelligence</div>
+        <div class="feature-desc">Auto-categorization, urgency detection, tags, rewrite suggestions, and trend snapshots.</div>
+      </div>
+ 
+      <div class="feature-card-lighter">
+        <div class="feature-title">Community trust graph</div>
+        <div class="feature-desc">Badges, helper rankings, trust score boosts, and visible contribution history.</div>
+      </div>
+ 
+      <div class="feature-card-lighter">
+        <div class="trust-number">92%</div>
+        <div class="feature-desc">Top trust score currently active across the sample mentor network.</div>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- CORE FLOW -->
+  <div class="section">
+    <div class="section-label">Core Flow</div>
+    <div class="section-header">
+      <h2 class="section-heading">From struggling alone to solving together</h2>
+      <button class="btn-pill-sm">Try onboarding AI</button>
+    </div>
+    <div class="three-col">
+      <div class="info-card">
+        <div class="info-card-title">Ask for help clearly</div>
+        <div class="info-card-desc">Create structured requests with category, urgency, AI suggestions, and tags that attract the right people.</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-title">Discover the right people</div>
+        <div class="info-card-desc">Use the explore feed, helper lists, notifications, and messaging to move quickly once a match happens.</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-title">Track real contribution</div>
+        <div class="info-card-desc">Trust scores, badges, solved requests, and rankings help the community recognize meaningful support.</div>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- FEATURED REQUESTS -->
+  <div class="featured-section">
+    <div class="section-label">Featured Requests</div>
+    <div class="section-header">
+      <h2 class="section-heading">Community problems currently in motion</h2>
+      <button class="btn-pill-sm">View full feed</button>
+    </div>
+    <div class="three-col">
+ 
+      <!-- Card 1 -->
+      <div class="request-card">
+        <div class="tags-row">
+          <span class="tag">Web Development</span>
+          <span class="tag-high">High</span>
+          <span class="tag">Open</span>
+        </div>
+        <div class="req-title">Need help making my portfolio responsive before demo day</div>
+        <div class="req-desc">My HTML/CSS portfolio breaks on tablets and I need layout guidance before tomorrow evening.</div>
+        <div class="tags-row">
+          <span class="tag">HTML/CSS</span>
+          <span class="tag">Responsive</span>
+          <span class="tag">Portfolio</span>
+        </div>
+        <div class="req-footer">
+          <div>
+            <div class="req-author">Sara Noor</div>
+            <div class="req-meta">Karachi • 1 helper interested</div>
+          </div>
+          <button class="btn-open">Open<br>details</button>
+        </div>
+      </div>
+ 
+      <!-- Card 2 -->
+      <div class="request-card">
+        <div class="tags-row">
+          <span class="tag">Design</span>
+          <span class="tag-medium">Medium</span>
+          <span class="tag">Open</span>
+        </div>
+        <div class="req-title">Looking for Figma feedback on a volunteer event poster</div>
+        <div class="req-desc">I have a draft poster for a campus community event and want sharper hierarchy, spacing, and CTA copy.</div>
+        <div class="tags-row">
+          <span class="tag">Figma</span>
+          <span class="tag">Poster</span>
+          <span class="tag">Design Review</span>
+        </div>
+        <div class="req-footer">
+          <div>
+            <div class="req-author">Ayesha Khan</div>
+            <div class="req-meta">Lahore • 1 helper interested</div>
+          </div>
+          <button class="btn-open">Open<br>details</button>
+        </div>
+      </div>
+ 
+      <!-- Card 3 -->
+      <div class="request-card">
+        <div class="tags-row">
+          <span class="tag">Career</span>
+          <span class="tag-low">Low</span>
+          <span class="tag-solved">Solved</span>
+        </div>
+        <div class="req-title">Need mock interview support for internship applications</div>
+        <div class="req-desc">Applying to frontend internships and need someone to practice behavioral and technical interview questions with me.</div>
+        <div class="tags-row">
+          <span class="tag">Interview Prep</span>
+          <span class="tag">Career</span>
+          <span class="tag">Frontend</span>
+        </div>
+        <div class="req-footer">
+          <div>
+            <div class="req-author">Sara Noor</div>
+            <div class="req-meta">Remote • 2 helpers interested</div>
+          </div>
+          <button class="btn-open">Open<br>details</button>
+        </div>
+      </div>
+ 
+    </div>
+  </div>
+ 
+  <!-- FOOTER -->
+  <footer>
+    HelpHub AI is built as a premium-feel, multi-page community support product using HTML, CSS, JavaScript, and LocalStorage.
+    <div class="divider-line"></div>
+  </footer>
+ 
+</body>
+</html>

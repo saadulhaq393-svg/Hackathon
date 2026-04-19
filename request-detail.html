@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HelpHub AI - Request Detail</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: linear-gradient(135deg, #dde8e2 0%, #f0ece4 40%, #f5e8d8 100%);
+      min-height: 100vh;
+      color: #1a1a1a;
+    }
+ 
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 48px;
+      background: rgba(240,236,228,0.85);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(200,195,185,0.3);
+    }
+ 
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      color: #1a1a1a;
+      text-decoration: none;
+    }
+ 
+    .logo-icon {
+      width: 38px; height: 38px;
+      background: #17956f;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-weight: 700; font-size: 16px;
+    }
+ 
+    .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
+    .nav-links li a {
+      text-decoration: none; color: #1a1a1a; font-size: 14px;
+      padding: 7px 18px; border-radius: 20px; transition: background 0.2s;
+    }
+    .nav-links li a:hover { background: rgba(23,149,111,0.1); }
+ 
+    .page { max-width: 1400px; margin: 0 auto; padding: 40px 48px; }
+ 
+    .hero-banner {
+      background: #1a3d32; border-radius: 20px;
+      padding: 48px 52px; margin-bottom: 32px;
+    }
+ 
+    .banner-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.13em;
+      text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 20px;
+    }
+ 
+    .banner-tags { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+ 
+    .tag-outline {
+      border: 1.5px solid rgba(255,255,255,0.3);
+      color: rgba(255,255,255,0.85); border-radius: 99px;
+      padding: 5px 16px; font-size: 12.5px; font-weight: 500;
+    }
+ 
+    .banner-heading {
+      font-family: 'DM Sans', sans-serif; font-size: 58px;
+      font-weight: 700; color: white; line-height: 1.08;
+      margin-bottom: 18px; max-width: 900px;
+    }
+ 
+    .banner-desc { font-size: 14.5px; color: rgba(255,255,255,0.6); line-height: 1.6; }
+ 
+    .main-grid {
+      display: grid; grid-template-columns: 1fr 400px;
+      gap: 24px; align-items: start;
+    }
+ 
+    .left-col  { display: flex; flex-direction: column; gap: 20px; }
+    .right-col { display: flex; flex-direction: column; gap: 20px; }
+ 
+    .white-card { background: white; border-radius: 20px; padding: 32px; }
+ 
+    .card-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.13em;
+      text-transform: uppercase; color: #888; margin-bottom: 14px;
+    }
+ 
+    .card-title { font-size: 22px; font-weight: 600; color: #1a1a1a; margin-bottom: 14px; }
+    .card-desc  { font-size: 14px; color: #666; line-height: 1.7; margin-bottom: 20px; }
+ 
+    .tags-row { display: flex; gap: 8px; flex-wrap: wrap; }
+ 
+    .tag {
+      background: #ebe7e0; border: 1px solid #ddd8cf;
+      border-radius: 99px; padding: 5px 14px;
+      font-size: 12px; color: #1a1a1a; font-weight: 500;
+    }
+ 
+    .actions-row { display: flex; gap: 14px; align-items: center; margin-top: 4px; }
+ 
+    .btn-i-can-help {
+      background: #1d7a65; color: white; border: none;
+      border-radius: 99px; padding: 13px 28px;
+      font-size: 15px; font-weight: 600; cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+    }
+ 
+    .btn-mark-solved {
+      background: white;
+      border: 1px solid #d8d4cc;
+      color: #1a1a1a;
+      border-radius: 99px;
+      padding: 13px 28px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-mark-solved:hover {
+      background: #f7f5ef;
+      transform: translateY(-1px);
+    }
+ 
+    .person-row { display: flex; align-items: center; gap: 16px; margin-top: 8px; }
+ 
+    .avatar {
+      width: 50px; height: 50px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px; font-weight: 700; color: white; flex-shrink: 0;
+    }
+ 
+    .avatar-teal   { background: #1d7a65; }
+    .avatar-orange { background: #f97316; }
+    .avatar-purple { background: #7c3aed; }
+ 
+    .person-name { font-size: 17px; font-weight: 600; color: #1a1a1a; margin-bottom: 4px; }
+    .person-meta { font-size: 13px; color: #888; }
+ 
+    .helper-row {
+      display: flex; align-items: center;
+      justify-content: space-between;
+      padding: 14px 0; border-top: 1px solid #f0ece6;
+    }
+ 
+    .helper-name  { font-size: 15px; font-weight: 600; color: #1a1a1a; margin-bottom: 3px; }
+    .helper-skills{ font-size: 12.5px; color: #888; }
+ 
+    .trust-badge {
+      background: #f0ece6; border: 1px solid #e0dcd6;
+      border-radius: 99px; padding: 6px 14px;
+      font-size: 13px; font-weight: 600; color: #1a1a1a;
+      transition: all 0.3s;
+    }
+ 
+    /* TOAST */
+    .toast {
+      position: fixed; bottom: 28px; right: 28px;
+      background: #1a1a1a; color: white;
+      padding: 16px 22px; border-radius: 14px;
+      font-size: 14px; font-weight: 500;
+      max-width: 340px; line-height: 1.5;
+      z-index: 999; opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      pointer-events: none;
+    }
+ 
+    .toast.show { opacity: 1; transform: translateY(0); }
+ 
+    .scroll-dot {
+      width: 50px; height: 4px; background: #ccc;
+      border-radius: 99px; margin: 32px auto 0;
+    }
+  </style>
+</head>
+<body>
+ 
+  <nav>
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon">H</div>
+      HelpHub AI
+    </a>
+    <ul class="nav-links">
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="explore.html">Explore</a></li>
+      <li><a href="messages.html">Messages</a></li>
+    </ul>
+  </nav>
+ 
+  <div class="page" id="pageContent"></div>
+  <div class="toast" id="toast"></div>
+ 
+  <script>
+    const requests = {
+      'req-1': {
+        category: 'Web Development', urgency: 'High', urgencyColor: '#ef4444', status: 'Open',
+        title: 'Need help making my portfolio responsive before demo day',
+        desc: 'My HTML/CSS portfolio breaks on tablets and I need layout guidance before tomorrow evening.',
+        aiSummary: 'Responsive layout issue with a short deadline. Best helpers are frontend mentors comfortable with CSS grids and media queries.',
+        tags: ['HTML/CSS', 'Responsive', 'Portfolio'],
+        requester: { initials: 'SN', color: 'avatar-teal', name: 'Sara Noor', meta: 'Karachi • Trust 74%' },
+        helpers: [
+          { initials: 'AK', color: 'avatar-orange', name: 'Ayesha Khan', skills: 'Figma, UI/UX, HTML/CSS', trust: 92 }
+        ]
+      },
+      'req-2': {
+        category: 'Design', urgency: 'Medium', urgencyColor: '#f59e0b', status: 'Open',
+        title: 'Looking for Figma feedback on a volunteer event poster',
+        desc: 'I have a draft poster for a campus community event and want sharper hierarchy, spacing, and CTA copy.',
+        aiSummary: 'Design feedback needed for a volunteer poster. Best helpers are UI/UX designers experienced with Figma layouts and visual hierarchy.',
+        tags: ['Figma', 'Poster', 'Design Review'],
+        requester: { initials: 'AK', color: 'avatar-orange', name: 'Ayesha Khan', meta: 'Lahore • Trust 92%' },
+        helpers: [
+          { initials: 'SN', color: 'avatar-teal', name: 'Sara Noor', skills: 'HTML/CSS, Design', trust: 74 }
+        ]
+      },
+      'req-3': {
+        category: 'Career', urgency: 'Low', urgencyColor: '#3b82f6', status: 'Solved',
+        title: 'Need mock interview support for internship applications',
+        desc: 'Applying to frontend internships and need someone to practice behavioral and technical interview questions with me.',
+        aiSummary: 'Interview preparation needed for frontend internship. Best helpers are experienced developers who have gone through similar processes.',
+        tags: ['Interview Prep', 'Career', 'Frontend'],
+        requester: { initials: 'SN', color: 'avatar-teal', name: 'Sara Noor', meta: 'Remote • Trust 74%' },
+        helpers: [
+          { initials: 'AK', color: 'avatar-orange', name: 'Ayesha Khan', skills: 'Figma, UI/UX, HTML/CSS', trust: 92 }
+        ]
+      }
+    };
+ 
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id') || 'req-1';
+    const req = requests[id] || requests['req-1'];
+ 
+    // mutable trust array
+    let helperTrust = req.helpers.map(h => h.trust);
+ 
+    function renderPage() {
+      document.getElementById('pageContent').innerHTML = `
+        <div class="hero-banner">
+          <div class="banner-label">Request Detail</div>
+          <div class="banner-tags">
+            <span class="tag-outline">${req.category}</span>
+            <span style="background:${req.urgencyColor};color:white;border-radius:99px;padding:5px 16px;font-size:12.5px;font-weight:600;">${req.urgency}</span>
+            <span class="tag-outline">${req.status}</span>
+          </div>
+          <div class="banner-heading">${req.title}</div>
+          <div class="banner-desc">${req.desc}</div>
+        </div>
+ 
+        <div class="main-grid">
+          <div class="left-col">
+            <div class="white-card">
+              <div class="card-label">AI Summary</div>
+              <div class="card-title">What this request needs</div>
+              <div class="card-desc">${req.aiSummary}</div>
+              <div class="tags-row">
+                ${req.tags.map(t => `<span class="tag">${t}</span>`).join('')}
+              </div>
+            </div>
+ 
+            <div class="white-card">
+              <div class="card-label">Actions</div>
+              <div class="actions-row">
+                <button class="btn-i-can-help" onclick="handleICanHelp()">I can help</button>
+                <button class="btn-mark-solved" onclick="handleMarkSolved()">Mark as solved</button>
+              </div>
+            </div>
+          </div>
+ 
+          <div class="right-col">
+            <div class="white-card">
+              <div class="card-label">Requester</div>
+              <div class="person-row">
+                <div class="avatar ${req.requester.color}">${req.requester.initials}</div>
+                <div>
+                  <div class="person-name">${req.requester.name}</div>
+                  <div class="person-meta">${req.requester.meta}</div>
+                </div>
+              </div>
+            </div>
+ 
+            <div class="white-card">
+              <div class="card-label">Helpers</div>
+              <div class="card-title">People ready to support</div>
+              ${req.helpers.map((h, i) => `
+                <div class="helper-row">
+                  <div style="display:flex;align-items:center;gap:14px;">
+                    <div class="avatar ${h.color}">${h.initials}</div>
+                    <div>
+                      <div class="helper-name">${h.name}</div>
+                      <div class="helper-skills">${h.skills}</div>
+                    </div>
+                  </div>
+                  <span class="trust-badge" id="trust-${i}">Trust ${helperTrust[i]}%</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+        <div class="scroll-dot"></div>
+      `;
+    }
+ 
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3000);
+    }
+ 
+    function handleICanHelp() {
+      showToast("You're already listed as a helper.");
+    }
+ 
+    function handleMarkSolved() {
+      helperTrust = helperTrust.map(t => Math.min(t + 3, 100));
+      req.helpers.forEach((h, i) => {
+        const el = document.getElementById(`trust-${i}`);
+        if (el) el.textContent = `Trust ${helperTrust[i]}%`;
+      });
+      showToast("Request marked as solved and trust score updated.");
+    }
+ 
+    renderPage();
+  </script>
+</body>
+</html>

@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HelpHub AI - Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #dde8e2 0%, #f0ece4 40%, #f5e8d8 100%);
+      min-height: 100vh;
+      color: #1a1a1a;
+    }
+ 
+    /* NAV */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 48px;
+      background: rgba(240,236,228,0.85);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(200,195,185,0.3);
+    }
+ 
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      color: #1a1a1a;
+      text-decoration: none;
+    }
+ 
+    .logo-icon {
+      width: 38px;
+      height: 38px;
+      background: #17956f;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 16px;
+    }
+ 
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      list-style: none;
+    }
+ 
+    .nav-links li a {
+      text-decoration: none;
+      color: #1a1a1a;
+      font-size: 14px;
+      padding: 7px 18px;
+      border-radius: 20px;
+      transition: background 0.2s;
+    }
+ 
+    .nav-links li a:hover { background: rgba(23,149,111,0.1); }
+    .nav-links li a.active {
+      background: #d9f2ea;
+      color: #124f3d;
+      font-weight: 600;
+    }
+ 
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+ 
+    .btn-outline-pill {
+      border: 1.5px solid #119471;
+      background: rgba(255,255,255,0.92);
+      border-radius: 99px;
+      padding: 8px 20px;
+      font-size: 13.5px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      color: #119471;
+    }
+ 
+    .btn-teal {
+      background: linear-gradient(135deg, #11a87c, #0e6f5d);
+      color: white;
+      border: none;
+      border-radius: 99px;
+      padding: 10px 22px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 14px 34px rgba(15,115,93,0.16);
+    }
+ 
+    /* PAGE */
+    .page {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 40px 48px;
+    }
+ 
+    /* WELCOME BANNER */
+    .welcome-banner {
+      background: #1a3d32;
+      border-radius: 20px;
+      padding: 48px 52px;
+      margin-bottom: 28px;
+    }
+ 
+    .banner-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 16px;
+    }
+ 
+    .banner-heading {
+      font-family: 'Inter', sans-serif;
+      font-size: 58px;
+      font-weight: 700;
+      color: white;
+      line-height: 1.05;
+      margin-bottom: 16px;
+    }
+ 
+    .banner-desc {
+      font-size: 14.5px;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.6;
+    }
+ 
+    /* STAT CARDS ROW */
+    .stats-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+ 
+    .stat-card {
+      background: white;
+      border-radius: 18px;
+      padding: 28px 24px;
+    }
+ 
+    .stat-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #888;
+      margin-bottom: 12px;
+    }
+ 
+    .stat-number {
+      font-family: 'Inter', sans-serif;
+      font-size: 48px;
+      font-weight: 400;
+      color: #1a1a1a;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+ 
+    .stat-desc {
+      font-size: 13px;
+      color: #777;
+      line-height: 1.55;
+    }
+ 
+    /* MAIN GRID */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 24px;
+    }
+ 
+    /* LEFT COL */
+    .left-col {}
+ 
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #888;
+      margin-bottom: 14px;
+    }
+ 
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+ 
+    .section-heading {
+      font-family: 'Inter', sans-serif;
+      font-size: 46px;
+      font-weight: 400;
+      color: #1a1a1a;
+      line-height: 1.08;
+    }
+ 
+    .btn-go-feed {
+      background: white;
+      border: none;
+      border-radius: 99px;
+      padding: 12px 20px;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      color: #1a1a1a;
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-top: 6px;
+    }
+ 
+    /* REQUEST CARDS */
+    .request-card {
+      background: white;
+      border-radius: 20px;
+      padding: 28px 26px;
+      margin-bottom: 16px;
+    }
+ 
+    .tags-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+ 
+    .tag {
+      background: #ebe7e0;
+      border: 1px solid #ddd8cf;
+      border-radius: 99px;
+      padding: 5px 14px;
+      font-size: 12px;
+      color: #1a1a1a;
+      font-weight: 500;
+    }
+ 
+    .tag-high {
+      background: #fecaca;
+      border: 1px solid #fca5a5;
+      color: #b91c1c;
+      border-radius: 99px;
+      padding: 5px 14px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+ 
+    .tag-medium {
+      background: #fef3c7;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      border-radius: 99px;
+      padding: 5px 14px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+ 
+    .tag-low {
+      background: #e0f2fe;
+      border: 1px solid #bae6fd;
+      color: #0369a1;
+      border-radius: 99px;
+      padding: 5px 14px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+ 
+    .tag-solved {
+      background: #d1fae5;
+      border: 1px solid #6ee7b7;
+      color: #065f46;
+      border-radius: 99px;
+      padding: 5px 14px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+ 
+    .req-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #1a1a1a;
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+ 
+    .req-desc {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+ 
+    .req-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: 8px;
+    }
+ 
+    .req-author {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin-bottom: 3px;
+    }
+ 
+    .req-meta {
+      font-size: 12.5px;
+      color: #999;
+    }
+ 
+    .btn-open-details {
+      background: white;
+      border: 1.5px solid #e0dcd6;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      color: #1a1a1a;
+    }
+ 
+    /* RIGHT COL */
+    .right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+ 
+    .side-card {
+      background: white;
+      border-radius: 20px;
+      padding: 28px 26px;
+    }
+ 
+    .side-card-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #888;
+      margin-bottom: 14px;
+    }
+ 
+    .side-card-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin-bottom: 22px;
+    }
+ 
+    .insight-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 14px 0;
+      border-bottom: 1px solid #f0ece6;
+    }
+ 
+    .insight-row:last-child { border-bottom: none; }
+ 
+    .insight-key {
+      font-size: 13px;
+      color: #666;
+    }
+ 
+    .insight-val {
+      font-size: 13px;
+      font-weight: 600;
+      color: #1a1a1a;
+      text-align: right;
+      max-width: 180px;
+    }
+ 
+    /* NOTIFICATIONS */
+    .notif-item {
+      padding: 16px 0;
+      border-bottom: 1px solid #f0ece6;
+    }
+ 
+    .notif-item:last-child { border-bottom: none; }
+ 
+    .notif-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+ 
+    .notif-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #1a1a1a;
+      line-height: 1.4;
+    }
+ 
+    .badge-unread {
+      background: #fecaca;
+      color: #b91c1c;
+      border-radius: 99px;
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+ 
+    .badge-read {
+      background: #e0dcd6;
+      color: #555;
+      border-radius: 99px;
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+ 
+    .notif-meta {
+      font-size: 12px;
+      color: #aaa;
+    }
+ 
+    /* scroll dot */
+    .scroll-dot {
+      width: 50px;
+      height: 4px;
+      background: #ccc;
+      border-radius: 99px;
+      margin: 32px auto 0;
+    }
+  </style>
+</head>
+<body>
+ 
+  <!-- NAV -->
+  <nav>
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon">H</div>
+      HelpHub AI
+    </a>
+    <ul class="nav-links">
+      <li><a href="leaderboard.html">Leaderboard</a></li>      <li><a href="explore.html">Explore</a></li>
+      <li><a href="create-request.html">Create Request</a></li>
+      <li><a href="messages.html">Messages</a></li>
+      <li><a href="profile.html">Profile</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="btn-outline-pill" onclick="window.location.href='notifications.html'">Notifications</button>
+      <a href="ai-center.html" class="btn-teal" style="text-decoration:none;">Open AI Center</a>    </div>
+  </nav>
+ 
+  <!-- PAGE -->
+  <div class="page">
+ 
+    <!-- WELCOME BANNER -->
+    <div class="welcome-banner">
+      <div class="banner-label">Dashboard</div>
+      <div class="banner-heading">Welcome back, Ayesha Khan.</div>
+      <div class="banner-desc">Your command center for requests, AI insights, helper momentum, and live community activity.</div>
+    </div>
+ 
+    <!-- STATS -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-label">Trust Score</div>
+        <div class="stat-number">92%</div>
+        <div class="stat-desc">Driven by solved requests and consistent support.</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Helping</div>
+        <div class="stat-number">2</div>
+        <div class="stat-desc">Requests where you are currently listed as a helper.</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Open Requests</div>
+        <div class="stat-number">2</div>
+        <div class="stat-desc">Community requests currently active across the feed.</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">AI Pulse</div>
+        <div class="stat-number">1 trends</div>
+        <div class="stat-desc">Trend count detected in the latest request activity.</div>
+      </div>
+    </div>
+ 
+    <!-- MAIN GRID -->
+    <div class="main-grid">
+ 
+      <!-- LEFT: RECENT REQUESTS -->
+      <div class="left-col">
+        <div class="section-label">Recent Requests</div>
+        <div class="section-header">
+          <div class="section-heading">What the community<br>needs right now</div>
+          <button class="btn-go-feed" onclick="window.location.href='explore.html'">Go to<br>feed</button>        </div>
+ 
+        <!-- Card 1 -->
+        <div class="request-card">
+          <div class="tags-row">
+            <span class="tag">Web Development</span>
+            <span class="tag-high">High</span>
+            <span class="tag">Open</span>
+          </div>
+          <div class="req-title">Need help making my portfolio responsive before demo day</div>
+          <div class="req-desc">My HTML/CSS portfolio breaks on tablets and I need layout guidance before tomorrow evening.</div>
+          <div class="tags-row">
+            <span class="tag">HTML/CSS</span>
+            <span class="tag">Responsive</span>
+            <span class="tag">Portfolio</span>
+          </div>
+          <div class="req-footer">
+            <div>
+              <div class="req-author">Sara Noor</div>
+              <div class="req-meta">Karachi • 1 helper interested</div>
+            </div>
+            <button class="btn-open-details">Open details</button>
+          </div>
+        </div>
+ 
+        <!-- Card 2 -->
+        <div class="request-card">
+          <div class="tags-row">
+            <span class="tag">Design</span>
+            <span class="tag-medium">Medium</span>
+            <span class="tag">Open</span>
+          </div>
+          <div class="req-title">Looking for Figma feedback on a volunteer event poster</div>
+          <div class="req-desc">I have a draft poster for a campus community event and want sharper hierarchy, spacing, and CTA copy.</div>
+          <div class="tags-row">
+            <span class="tag">Figma</span>
+            <span class="tag">Poster</span>
+            <span class="tag">Design Review</span>
+          </div>
+          <div class="req-footer">
+            <div>
+              <div class="req-author">Ayesha Khan</div>
+              <div class="req-meta">Lahore • 1 helper interested</div>
+            </div>
+            <button class="btn-open-details">Open details</button>
+          </div>
+        </div>
+ 
+        <!-- Card 3 -->
+        <div class="request-card">
+          <div class="tags-row">
+            <span class="tag">Career</span>
+            <span class="tag-low">Low</span>
+            <span class="tag-solved">Solved</span>
+          </div>
+          <div class="req-title">Need mock interview support for internship applications</div>
+          <div class="req-desc">Applying to frontend internships and need someone to practice behavioral and technical interview questions with me.</div>
+          <div class="tags-row">
+            <span class="tag">Interview Prep</span>
+            <span class="tag">Career</span>
+            <span class="tag">Frontend</span>
+          </div>
+          <div class="req-footer">
+            <div>
+              <div class="req-author">Sara Noor</div>
+              <div class="req-meta">Remote • 2 helpers interested</div>
+            </div>
+            <button class="btn-open-details">Open details</button>
+          </div>
+        </div>
+ 
+      </div>
+ 
+      <!-- RIGHT SIDEBAR -->
+      <div class="right-col">
+ 
+        <!-- AI INSIGHTS -->
+        <div class="side-card">
+          <div class="side-card-label">AI Insights</div>
+          <div class="side-card-title">Suggested actions for you</div>
+          <div class="insight-row">
+            <span class="insight-key">Most requested category</span>
+            <span class="insight-val">Web Development</span>
+          </div>
+          <div class="insight-row">
+            <span class="insight-key">Your strongest trust driver</span>
+            <span class="insight-val">Design Ally</span>
+          </div>
+          <div class="insight-row">
+            <span class="insight-key">AI says you can mentor in</span>
+            <span class="insight-val">HTML/CSS, UI/UX, Career Guidance, Figma</span>
+          </div>
+          <div class="insight-row">
+            <span class="insight-key">Your active requests</span>
+            <span class="insight-val">1</span>
+          </div>
+        </div>
+ 
+        <!-- NOTIFICATIONS -->
+        <div class="side-card">
+          <div class="side-card-label">Notifications</div>
+          <div class="side-card-title">Latest updates</div>
+ 
+          <div class="notif-item">
+            <div class="notif-header">
+              <div class="notif-title">New helper matched to your responsive portfolio request</div>
+              <span class="badge-unread">Unread</span>
+            </div>
+            <div class="notif-meta">Match • 12 min ago</div>
+          </div>
+ 
+          <div class="notif-item">
+            <div class="notif-header">
+              <div class="notif-title">Your trust score increased after a solved request</div>
+              <span class="badge-unread">Unread</span>
+            </div>
+            <div class="notif-meta">Reputation • 1 hr ago</div>
+          </div>
+ 
+          <div class="notif-item">
+            <div class="notif-header">
+              <div class="notif-title">AI Center detected rising demand for interview prep</div>
+              <span class="badge-read">Read</span>
+            </div>
+            <div class="notif-meta">Insight • Today</div>
+          </div>
+ 
+        </div>
+ 
+      </div>
+    </div>
+ 
+    <div class="scroll-dot"></div>
+  </div>
+ 
+</body>
+</html>
